@@ -13,7 +13,7 @@ export function SkillsList({ skills }) {
   )
 }
 
-function rememberListNavigation(event, section) {
+export function rememberListNavigation(event, section) {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   if (window.location.hash !== `#/${section}`) return
   event.preventDefault()

@@ -5,12 +5,15 @@ import { projects } from './data/projects'
 import { learningEntries } from './data/learning'
 import { profile } from './data/profile'
 import { HomePage } from './pages/HomePage'
-import { AboutPage, LearningPage, ProjectsPage, SkillsPage } from './pages/PortfolioPages'
+import { AboutPage } from './pages/PortfolioPages'
+import { LearningPage } from './pages/LearningPage'
+import { ProjectsPage } from './pages/ProjectsPage'
+import { TechStackPage } from './pages/TechStackPage'
 import { EntryDetails } from './pages/ProjectDetailPage'
 
 const pages = new Map([
   ['/', [HomePage, '']], ['/about', [AboutPage, '소개']],
-  ['/skills', [SkillsPage, '기술 스택']], ['/learning', [LearningPage, '학습']],
+  ['/skills', [TechStackPage, '기술 스택']], ['/learning', [LearningPage, '학습']],
   ['/projects', [ProjectsPage, '프로젝트']],
 ])
 const legacyRoutes = new Map([

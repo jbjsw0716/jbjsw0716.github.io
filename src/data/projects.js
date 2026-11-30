@@ -3,7 +3,6 @@ import amigo from '../assets/images/amigo.webp'
 import pettopia from '../assets/images/pettopia.webp'
 import petAmigo from '../assets/images/pet-amigo.webp'
 import mapleMinihome from '../assets/images/maple-minihome.webp'
-import mapleOfficial from '../assets/images/maple-official.webp'
 
 export const projects = [
   {
@@ -13,18 +12,14 @@ export const projects = [
     tone: 'cool',
     title: '이음 (IEUM)',
     description: '근태, 전자결재, IT 지원을 한곳에서 처리하는 사내 그룹웨어입니다.',
-    overview: '임직원이 근태와 전자결재를 처리하고, 사내 IT 장비 신청부터 지급과 장애 접수까지 이어서 진행할 수 있는 업무 플랫폼입니다.',
     period: '2026.10.26 ~ 2026.11.12',
     team: '6인 팀',
     role: 'DB 리드로 스키마와 공통 코드, 시연 데이터를 설계했습니다. IT 티켓, 자산 지급·회수, 지점 관리 구현을 맡았습니다.',
     tags: ['Spring MVC', 'MyBatis', 'Oracle'],
     stack: ['Java 11', 'Spring MVC', 'Spring Security', 'MyBatis', 'Spring JDBC', 'Oracle', 'JSP·JSTL', 'JavaScript', 'Maven', 'JUnit 5'],
     features: ['근태 및 휴가 신청', '전자결재', 'IT 티켓과 자산 관리', '공지와 채팅'],
-    architecture: '브라우저에서 들어온 요청은 Spring Security를 거쳐 Controller, Service, DAO로 전달됩니다. 데이터 접근에는 MyBatis와 Oracle을 사용했습니다.',
-    implementation: ['장비 신청 결재가 승인되면 지급 티켓으로 이어지도록 연결했습니다.', '최종 스키마를 정리하고 기존 DB를 위한 이행 SQL을 작성했습니다.'],
-    troubleshooting: ['승인 과정에서 같은 결재 문서에 지급 티켓이 중복 생성될 수 있어, 승인과 티켓 생성을 같은 트랜잭션에 넣고 DB 고유 제약으로 중복을 막았습니다.'],
     image: { src: ieum, alt: '이번 주 일정과 공지사항을 보여주는 이음 홈 화면', caption: '이음 그룹웨어 화면', thumbnailPosition: '20% center' },
-    links: [{ label: 'GitHub 저장소', url: 'https://github.com/fds213/Spring_Project_1', icon: 'github' }],
+    links: [{ label: 'GitHub 저장소', url: 'https://github.com/fds213/IEUM', icon: 'github' }],
   },
   {
     id: 'mapledew',
@@ -33,15 +28,11 @@ export const projects = [
     tone: 'cool',
     title: '메이플듀 (MapleDew)',
     description: '다이어리와 사진으로 일상을 남기고, 일촌의 미니홈피에 방명록을 남기는 미니홈피 서비스입니다.',
-    overview: '기록하는 공간인 미니홈피와 서비스 소식을 알리는 공식 홈페이지를 분리했습니다. 현재 React 화면에서 미니홈피, 꾸미기, 상점·주크박스 및 운영 흐름을 체험할 수 있습니다.',
     role: '서비스 기획, 화면·사용 흐름 설계, 프론트엔드 구현',
     tags: ['React', 'PWA', 'Service Worker'],
     stack: ['React', 'Vite', 'CSS', 'Web App Manifest', 'Service Worker', 'localStorage'],
     features: ['미니홈피의 다이어리·사진·방명록과 스킨 선택', '공식 홈페이지의 공지·이야기, 아이템 상점, 주크박스', '상품·공지·이야기를 등록하고 상태를 바꾸는 운영자 화면'],
-    troubleshooting: ['홈페이지와 미니홈피의 쓰임이 달라 설치 범위를 /minihome/로 좁혔습니다. 앱 진입 주소는 /minihome/app으로 유지하고, 기존 루트 범위의 서비스 워커를 정리하는 처리도 추가했습니다.'],
-    nextSteps: '계정·재화·운영 변경과 채팅 읽음 표시는 브라우저 예시 데이터로 체험할 수 있습니다. DB와 Spring Boot 서버 연동은 이후 단계입니다.',
     image: { src: mapleMinihome, alt: '메이플듀 공개 미니홈피 봄이의 작은 방', caption: '공개 미니홈피 체험 화면' },
-    gallery: [{ src: mapleOfficial, alt: '메이플듀 공식 홈페이지 첫 화면', caption: '메이플듀 공식 홈페이지' }],
   },
   {
     id: 'pettopia',
@@ -50,19 +41,15 @@ export const projects = [
     tone: 'warm',
     title: '펫토피아',
     description: '용품을 탐색하고 주문하거나 펫시터 돌봄을 예약하는 React 데모입니다.',
-    overview: '반려동물 용품 주문과 펫시터 돌봄 예약을 한 사이트에서 체험하는 프런트엔드 프로젝트입니다. 상품·펫시터는 시연용 데이터이며, 주문과 예약 기록은 브라우저에 저장합니다.',
     period: '2026년',
-    role: 'React 프로젝트 팀장',
     tags: ['React', 'React Router', 'localStorage'],
     stack: ['React', 'React Router', 'Vite', 'JavaScript', 'CSS', 'localStorage'],
     features: ['상품 검색·필터와 장바구니', '주문 및 주문 내역', '펫시터 탐색과 돌봄 예약', '찜 목록과 후기', '규칙 기반 추천 도우미'],
-    troubleshooting: [
-      '헤더 검색과 상품 목록 필터가 같은 입력 상태를 사용해 검색어가 섞였습니다. 두 검색의 상태와 초기화 시점을 분리했습니다.',
-      '저장소 오류가 나면 화면과 장바구니 기록이 달라질 수 있었습니다. 저장 성공 후에만 상태를 반영하고 실패 시 기존 기록을 유지하도록 정리했습니다.',
-      '장기 돌봄을 하루 안에 끝나는 서비스와 같은 규칙으로 검사하던 문제를 해결하기 위해 시작일과 종료일의 이용 시간을 각각 검증했습니다.',
-    ],
     image: { src: pettopia, alt: '반려동물 용품을 소개하는 펫토피아 홈 화면', caption: '펫토피아 데모 홈' },
-    links: [{ label: '데모 열기', url: 'https://pettopia.pages.dev/', icon: 'external' }],
+    links: [
+      { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/PetTopia', icon: 'github' },
+      { label: '데모 열기', url: 'https://pettopia.pages.dev/', icon: 'external' },
+    ],
   },
   {
     id: 'pet-amigo',
@@ -71,15 +58,12 @@ export const projects = [
     tone: 'warm',
     title: '반려동물과 함께 하는 AMIGO',
     description: '가맹점 정보와 펫시터, 반려동물 용품을 한곳에서 둘러보는 웹사이트입니다.',
-    overview: '반려동물 보호자가 가맹점 정보, 펫시터 예약, 용품 구매 화면을 탐색할 수 있도록 구성한 프런트엔드 팀 프로젝트입니다.',
     period: '2024.02.15 ~ 2024.02.28',
     team: '4인 팀',
     role: '팀장으로 소통과 화면 구성을 조율했습니다. 인트로와 회사소개 화면, 사이트 이동용 사이드 메뉴를 담당했습니다.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     stack: ['HTML', 'CSS', 'JavaScript', 'OpenLayers'],
     features: ['가맹점 및 회사 정보', '펫시터 서비스 소개', '반려동물 용품 탐색'],
-    implementation: ['인트로에 영상 배경을 적용했습니다.', 'OpenLayers로 회사 위치를 지도에 표시하고 사이드 메뉴로 각 화면을 연결했습니다.'],
-    learnings: ['화면마다 목적을 구분하고, 여러 브라우저와 화면 크기에서 초기부터 확인할 필요를 배웠습니다.'],
     image: { src: petAmigo, alt: '반려동물 AMIGO 웹페이지 디자인 및 구현 과정 발표 자료', caption: 'AMIGO 발표 자료' },
     links: [
       { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/pet-amigo', icon: 'github' },
@@ -93,14 +77,12 @@ export const projects = [
     tone: 'warm',
     title: '영화 커뮤니티 AMIGO',
     description: '영화 정보를 찾아보고 영화에 대한 이야기를 나누는 커뮤니티입니다.',
-    overview: '한국정보교육원 Java 교육 과정에서 만든 영화 정보·커뮤니티 웹 서비스입니다.',
-    period: '2024년',
+    period: '2024.04.11 ~ 2024.05.08',
     team: '4인 팀',
-    role: '팀장으로 협업을 조율하고, 요구사항 분석과 영화 데이터베이스 설계·관리를 담당했습니다.',
+    role: '팀장으로 일정과 역할을 조율했습니다. 요구사항 분석, 영화 DB 설계·관리, 영화 목록과 상세 페이지를 맡았습니다.',
     tags: ['Spring Boot', 'MySQL', 'Thymeleaf'],
     stack: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Querydsl', 'MySQL', 'Thymeleaf'],
     features: ['영화 정보 탐색', '영화 커뮤니티'],
-    implementation: ['영화 정보를 저장하고 조회하기 위한 데이터 구조를 설계했습니다.'],
     image: { src: amigo, alt: '', caption: '영화 커뮤니티를 표현한 대표 이미지' },
     links: [
       { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/movie-community-amigo', icon: 'github' },

@@ -1,4 +1,7 @@
 import { Icon } from '../components/Icon'
+import { entryFigures } from '../data/entryFigures'
+import { learningCases } from '../data/learningCases'
+import { projectCases } from '../data/projectCases'
 
 function DetailSection({ title, children }) {
   return (
@@ -9,47 +12,101 @@ function DetailSection({ title, children }) {
   )
 }
 
-function DetailList({ items }) {
-  return <ul className="detail-list">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+function Figures({ figures, cover }) {
+  const images = [...(cover ? [cover] : []), ...(figures ?? []).map((key) => entryFigures[key])]
+  if (images.length === 0) return null
+
+  return (
+    <div className="entry-figures">
+      {images.map(({ src, alt, caption, zoom }) => (
+        <figure key={src}>
+          <img className="detail-image" src={src} alt={alt} loading="lazy" decoding="async" />
+          <figcaption>
+            <span>{caption}</span>
+            {zoom && <a className="inline-link" href={src} target="_blank" rel="noreferrer" aria-label={`${caption} 크게 보기 (새 탭)`}>크게 보기</a>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+function CodeExcerpt({ code }) {
+  return (
+    <details className="case-code">
+      <summary><span>핵심 코드</span><span className="case-file">{code.file}</span></summary>
+      <pre><code>{code.text}</code></pre>
+      {code.url && <a className="inline-link" href={code.url} target="_blank" rel="noreferrer">원본 파일 보기 (새 탭)</a>}
+    </details>
+  )
+}
+
+function CaseDetails({ item, image, isLearning }) {
+  const { intent, design, work, issue, reflection } = item
+  return (
+    <>
+      <DetailSection title="기획 의도"><p>{intent}</p></DetailSection>
+      {design && (
+        <DetailSection title={design.kind}>
+          <p>{design.text}</p>
+          <Figures figures={design.figures} cover={design.cover ? { ...image, zoom: true } : undefined} />
+        </DetailSection>
+      )}
+      <DetailSection title={isLearning ? '실습 구현' : '담당 기능'}>
+        <h4>{work.title}</h4>
+        <p>{work.text}</p>
+        <Figures figures={work.figures} cover={work.cover ? image : undefined} />
+        <CodeExcerpt code={work.code} />
+      </DetailSection>
+      <DetailSection title={issue.kind ?? '트러블슈팅'}>
+        <h4>{issue.title}</h4>
+        <dl className="case-steps">
+          {[['문제', issue.problem], ['원인', issue.cause], ['해결', issue.solution], ['결과', issue.result]].map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <Figures figures={issue.figures} />
+      </DetailSection>
+      <DetailSection title="회고">
+        <dl className="case-steps">
+          <div><dt>아쉬운 점</dt><dd>{reflection.limitation}</dd></div>
+          <div><dt>개선 계획</dt><dd>{reflection.next}</dd></div>
+        </dl>
+      </DetailSection>
+    </>
+  )
 }
 
 export function EntryDetails({ entry, isLearning }) {
+  const item = (isLearning ? learningCases : projectCases)[entry.id]
   const facts = [
+    ['주제', item?.topic, 'project-fact-wide'],
     ['소속 및 과정', entry.institution], ['진행 기간', entry.period],
-    ['참여 인원', entry.team], ['담당 역할', entry.role, 'project-role'],
+    ['참여 인원', item?.team ?? entry.team], ['담당 역할', item?.role ?? entry.role, 'project-fact-wide'],
   ].filter(([, value]) => value)
   const links = entry.links ?? (entry.url ? [{ label: 'GitHub 저장소', url: entry.url, icon: 'github' }] : [])
+
   return (
     <div className="entry-detail">
-      <p className="entry-overview">{entry.overview ?? entry.description}</p>
+      <p className="entry-overview">{entry.description}</p>
       {facts.length > 0 && (
-        <dl className="project-facts">
-          {facts.map(([label, value, className]) => (
-            <div key={label} className={className}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-      )}
-      <DetailSection title="기술 스택">
-        <ul className="tags detail-tags">{entry.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-      </DetailSection>
-      {(entry.implementation ?? entry.notes)?.length > 0 && (
-        <DetailSection title={isLearning ? '실습 내용' : '주요 구현'}>
-          <DetailList items={entry.implementation ?? entry.notes} />
+        <DetailSection title="개요">
+          <dl className="project-facts">
+            {facts.map(([label, value, className]) => (
+              <div key={label} className={className}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
         </DetailSection>
       )}
-      {entry.troubleshooting?.length > 0 && <DetailSection title="문제 해결"><DetailList items={entry.troubleshooting} /></DetailSection>}
-      {entry.features?.length > 0 && <DetailSection title="주요 기능"><DetailList items={entry.features} /></DetailSection>}
-      {entry.architecture && <DetailSection title="설계"><p>{entry.architecture}</p></DetailSection>}
-      {entry.learnings?.length > 0 && <DetailSection title="배운 점"><DetailList items={entry.learnings} /></DetailSection>}
-      {entry.nextSteps && <DetailSection title="남은 작업"><p>{entry.nextSteps}</p></DetailSection>}
-      {entry.image && (
-        <DetailSection title={isLearning ? '산출물' : '프로젝트 이미지'}>
-          {[entry.image, ...(entry.gallery ?? [])].map(({ src, alt, caption }) => (
-            <figure key={src}>
-              <img className="detail-image" src={src} alt={alt} loading="lazy" decoding="async" />
-              {caption && <figcaption>{caption}</figcaption>}
-            </figure>
-          ))}
+      <DetailSection title="기술 스택">
+        <ul className="tags detail-tags">{entry.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+      </DetailSection>
+      {item ? <CaseDetails item={item} image={entry.image} isLearning={isLearning} /> : (
+        entry.image && <DetailSection title="대표 이미지"><Figures cover={entry.image} /></DetailSection>
+      )}
+      {entry.features?.length > 0 && (
+        <DetailSection title="서비스 범위">
+          <ul className="detail-list">{entry.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
         </DetailSection>
       )}
       {links.length > 0 && (

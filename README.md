@@ -27,7 +27,8 @@ npm run preview
 | `src/pages/` | 홈, 소개, 기술 스택, 학습, 프로젝트 목록과 상세 화면 |
 | `src/components/` | 헤더, 푸터, 아이콘 |
 | `src/data/profile.js` | 자기소개, 사진, 연락처, 이력서 요약 |
-| `src/data/projects.js` | 프로젝트 목록과 상세 정보 |
+| `src/data/projects.js` | 프로젝트 카드와 기본 정보 |
+| `src/data/learningCases.js`, `src/data/projectCases.js` | 학습·프로젝트 상세 사례 |
 | `src/data/learning.js` | 학습 실습 목록과 저장소 링크 |
 | `src/data/skills.js` | 기술 카드 |
 | `src/styles/site.css` | 색상 변수, 레이아웃, 반응형 스타일 |
@@ -36,8 +37,8 @@ npm run preview
 ## 콘텐츠 수정
 
 - **증명사진** — 세로형 WebP를 `src/assets/images/`에 추가하고 `profile.js`의 사진 import와 대체 텍스트를 수정합니다. 현재는 하늘색 배경의 증명사진을 WebP로 표시합니다.
-- **프로젝트** — `projects.js` 배열에 중복 없는 `id`, 제목, 유형, 한 줄 소개, 기술 태그를 추가합니다. `image`는 이미지 import, 대체 텍스트, 선택 캡션을 받습니다. `architecture`, `troubleshooting`, `learnings` 등의 상세 필드는 값이 있을 때 렌더링합니다. 프로젝트는 배열 순서대로 표시합니다.
-- **저장소·시연·서비스** — 프로젝트의 `links` 배열에 `label`, `url`, 선택 `icon`을 추가합니다. 이음과 두 AMIGO에는 공개 저장소를, 펫토피아에는 데모 사이트를 연결했습니다.
+- **프로젝트** — `projects.js` 배열에 중복 없는 `id`, 제목, 유형, 한 줄 소개, 기술 태그를 추가합니다. `image`는 이미지 import, 대체 텍스트, 선택 캡션을 받습니다. 프로젝트는 배열 순서대로 표시합니다. 학습과 프로젝트의 상세 사례는 `learningCases.js` 또는 `projectCases.js`에 같은 `id`로 추가합니다. 기획 의도, 관련 설계, 담당 기능과 근거, 문제·원인·해결·결과, 회고를 담습니다. 화면과 설계도는 `entryFigures.js`에서 연결합니다.
+- **저장소·시연·서비스** — 프로젝트의 `links` 배열에 `label`, `url`, 선택 `icon`을 추가합니다. 공개 저장소는 \`github\`, 시연 영상은 \`play\` 아이콘으로 지정합니다. 펫토피아의 체험 사이트는 상세 화면에서 열 수 있습니다.
 - **기술 스택** — `skills.js`의 홈 미리보기와 `skillGroups`의 페이지용 그룹에서 기술 항목을 관리합니다.
 - **학습** — `learning.js`의 배열 순서대로 실습을 표시합니다. 기관, 설명, 기술과 공개 저장소 URL을 추가할 수 있습니다.
 - **연락처와 소개** — 공개 연락처는 `profile.js`에서 관리합니다. 같은 파일의 경력, 학력·교육, 자격, 수상 목록을 수정하면 소개 페이지에 반영합니다.

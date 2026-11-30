@@ -41,6 +41,7 @@ export const career = [
 export const education = [
   {
     name: '강원대학교 삼척캠퍼스',
+    kind: 'school',
     period: '2015.03 ~ 2022.08',
     subject: '정보통신공학과 졸업',
     notes: [
@@ -51,12 +52,14 @@ export const education = [
   },
   {
     name: '쌍용교육센터',
+    kind: 'training',
     period: '2026.07 ~ 2026.12 예정',
     subject: '(디지털컨버전스) Java Full-Stack 개발자를 위한 AWS 기반 Docker 컨테이너 구축 양성과정(C)',
     description: '쌍용교육센터 운영 관리 시스템(Oracle)과 펫토피아(React) 프로젝트에서 팀장을 맡았습니다.',
   },
   {
     name: '한국정보교육원',
+    kind: 'training',
     period: '2023.11 ~ 2024.05',
     subject: '자바(JAVA) 기반 공공데이터 융합 개발자 양성(스프링) A',
     description: '교육반 반장과 2차 프로젝트 「반려동물과 함께 하는 AMIGO」, Final 프로젝트 팀장을 맡았습니다.',

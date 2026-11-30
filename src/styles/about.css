@@ -1,0 +1,198 @@
+.about-page {
+  --about-line: #bdd1e5;
+  --about-card-head: #e9f1f8;
+  background: #f8f9fb;
+}
+
+.about-page .catalog-hero {
+  min-height: 267px;
+  background: linear-gradient(108deg, #edf2f8 0%, #f8f9fb 58%, #efebe6);
+}
+
+.about-page .catalog-hero-image {
+  width: min(61%, 1080px);
+  object-position: right 91%;
+  mask-image: linear-gradient(90deg, transparent 3%, #000 46%);
+}
+
+.about-page .catalog-hero-description { max-width: 565px; }
+
+.about-band { padding-block: clamp(26px, 3.2vw, 48px); }
+.about-band + .about-band { border-top: 1px solid #e5ebf2; }
+.about-band:nth-of-type(even) { background: #fbfcfd; }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, .29fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.65vw, 40px);
+}
+
+.about-section-heading {
+  align-self: stretch;
+  padding-inline-end: clamp(15px, 2vw, 30px);
+  border-inline-end: 1px solid var(--rule);
+}
+
+.about-section-title { display: flex; align-items: flex-start; gap: 11px; }
+.about-section-title h2 { font-size: clamp(1.48rem, 2.35vw, 2.04rem); line-height: 1.32; }
+.about-keep-phrase { white-space: nowrap; }
+.about-section-icon {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 10px;
+  background: #e9eff5;
+  color: var(--deep-blue);
+}
+
+.about-section-heading > p {
+  max-width: 26ch;
+  margin-top: 13px;
+  color: var(--body);
+  font-size: .96rem;
+}
+.about-section-heading > .about-date-badge { margin-top: 10px; }
+
+.about-card { overflow: hidden; }
+.about-card-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(13px, 1.7vw, 24px);
+}
+.about-card-heading {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px clamp(14px, 1.6vw, 23px);
+  background: var(--about-card-head);
+  color: var(--blue);
+}
+.about-card-heading h3 { color: var(--ink); font: 750 1.3rem/1.3 var(--serif); }
+
+.about-timeline, .about-recognition-list {
+  padding: clamp(13px, 1.9vw, 24px);
+  list-style: none;
+}
+
+.about-timeline-entry {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding-inline-start: 23px;
+}
+.about-timeline-entry + .about-timeline-entry { margin-block-start: 18px; }
+.about-timeline-entry::before {
+  position: absolute;
+  z-index: 1;
+  inset: .43em auto auto 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #5b81a8;
+  border-radius: 50%;
+  background: #fbfcfe;
+  content: '';
+}
+.about-timeline-entry:first-child::before {
+  border-color: #426d99;
+  background: #426d99;
+  box-shadow: 0 0 0 3px #dfeaf5;
+}
+.about-timeline-entry:not(:last-child)::after {
+  position: absolute;
+  inset: .63em auto calc(-18px - .62em) 5px;
+  width: 2px;
+  background: var(--about-line);
+  content: '';
+}
+.about-timeline-date p { color: var(--deep-blue); font-weight: 680; font-size: .91rem; }
+.about-timeline-date .about-date-badge { margin-top: 6px; }
+.about-timeline-copy :is(h3,h4) { margin: 0; color: var(--ink); font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; word-break: keep-all; }
+.about-timeline-copy h3 { font-family: var(--serif); font-size: clamp(1.15rem, 1.65vw, 1.43rem); }
+.about-timeline-copy h4 { font-size: 1.02rem; }
+.about-timeline-copy p { margin-block-start: 4px; }
+.about-timeline-copy .about-organization { color: var(--deep-blue); font-weight: 680; }
+.about-timeline-copy p, .about-entry-notes { color: var(--body); font-size: .91rem; }
+.about-entry-notes { margin-top: 7px; padding-inline-start: 18px; overflow-wrap: anywhere; word-break: keep-all; }
+.about-entry-notes li + li { margin-top: 4px; }
+.about-entry-notes li::marker { color: var(--blue); }
+
+.about-career-card .about-timeline-entry {
+  grid-template-columns: minmax(138px, .30fr) minmax(0, 1fr);
+  gap: 13px;
+}
+@media (min-width: 641px) {
+  .about-career-card .about-timeline-entry + .about-timeline-entry .about-timeline-copy { position: relative; }
+  .about-career-card .about-timeline-entry + .about-timeline-entry .about-timeline-copy::before {
+    position: absolute;
+    inset: -9px 0 auto;
+    border-top: 1px solid var(--catalog-border);
+    content: '';
+  }
+}
+
+.about-date-badge {
+  display: inline-block;
+  align-self: start;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #e7eff7;
+  color: var(--deep-blue);
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.about-recognition-list { padding-block: 3px; }
+.about-recognition-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding-block: 11px;
+}
+.about-recognition-list > li + li { border-top: 1px solid var(--catalog-border); }
+.about-recognition-copy { position: relative; min-width: 0; padding-inline-start: 13px; }
+.about-recognition-copy::before {
+  position: absolute;
+  inset: .60em auto auto 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: '';
+}
+.about-recognition-copy h4 { margin: 0; font: 720 .98rem/1.43 var(--sans); overflow-wrap: anywhere; word-break: keep-all; }
+.about-recognition-copy p { color: var(--muted); font-size: .85rem; margin-top: 3px; }
+
+@media (max-width: 1023px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .about-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+  .about-section-heading > p { max-width: initial; margin-top: 0; }
+  .about-section-heading > .about-date-badge { margin-top: 0; }
+  .about-section-title { align-items: center; }
+  .about-page .catalog-hero-description { max-width: min(565px, 65%); }
+}
+
+@media (max-width: 640px) {
+  .about-page .catalog-hero { min-height: 0; }
+  .about-page .catalog-hero-image { display: none; }
+  .about-page .catalog-hero-content { padding-block: 28px; }
+  .about-page .catalog-hero-description { max-width: 100%; }
+  .about-card-pair, .about-career-card .about-timeline-entry { grid-template-columns: minmax(0, 1fr); }
+  .about-career-card .about-timeline-entry { gap: 6px; }
+  .about-section-heading > p { flex-basis: 100%; }
+  .about-section-title { gap: 8px; }
+  .about-section-icon { flex-basis: 38px; height: 38px; }
+  .about-section-icon svg { width: 23px; height: 23px; }
+}

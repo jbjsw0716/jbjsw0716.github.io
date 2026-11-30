@@ -1,0 +1,388 @@
+.tech-stack-page {
+  --tech-bg: #f7f8fb;
+  --tech-panel: #f9fafc;
+  --tech-line: #e3e8ee;
+  --tech-gradient: linear-gradient(103deg, #244466 3%, #345c82 65%, #557796);
+  background: linear-gradient(#fdfcfd, var(--tech-bg));
+  color: var(--ink);
+}
+
+.tech-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 240px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #f0f3f9, #f6f6f7 54%, #eae6e0);
+}
+
+.tech-hero-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(68%, 1010px);
+  height: 100%;
+  object-fit: cover;
+  object-position: right 80%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+}
+
+.tech-hero-copy {
+  padding-block: 29px 36px;
+}
+
+.tech-kicker {
+  width: fit-content;
+  padding: 2px 17px;
+  border-radius: 999px;
+  background: #c5d5e6;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.tech-hero h1 {
+  margin: 7px 0 15px;
+  font-size: clamp(2.65rem, 4.05vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+}
+
+.tech-intro {
+  max-width: 520px;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid #537ea8;
+  font-size: clamp(.96rem, 1.2vw, 1.17rem);
+  font-weight: 620;
+  line-height: 1.53;
+}
+
+.tech-environment {
+  container: tech-environment / inline-size;
+  padding-block: 18px clamp(34px, 4.4vw, 72px);
+}
+
+.tech-environment-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.tech-environment-heading svg { color: var(--deep-blue); }
+
+.tech-environment-heading h2 {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  line-height: 1.24;
+}
+
+.tech-environment-heading p {
+  margin-inline-start: 13px;
+  padding-inline-start: 23px;
+  border-inline-start: 1px solid #b9c7d7;
+  color: var(--body);
+  font-size: .92rem;
+  font-weight: 580;
+}
+
+.tech-categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1cqw, 18px);
+}
+
+.tech-category {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--tech-line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff, var(--tech-panel) 82%);
+  box-shadow: 0 1px 2px #1e3b5820;
+}
+
+.tech-category-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1cqw, 16px);
+  min-height: 43px;
+  padding: 7px clamp(10px, 1.28cqw, 23px);
+  background: var(--tech-gradient);
+  color: white;
+}
+
+.tech-category-bar h3 {
+  flex: 0 0 auto;
+  color: inherit;
+  font-size: clamp(1.05rem, 1.44cqw, 1.36rem);
+  font-weight: 730;
+  line-height: 1.17;
+}
+
+.tech-category-bar p {
+  padding-inline-start: clamp(6px, .95cqw, 16px);
+  border-inline-start: 1px solid #ffffff73;
+  font-size: clamp(.76rem, .87cqw, .87rem);
+  font-weight: 540;
+  line-height: 1.32;
+}
+
+.tech-category-content { padding: clamp(9px, 1cqw, 16px); }
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(7px, .55cqw, 10px);
+  list-style: none;
+}
+
+.tech-item {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: 60px;
+  padding: 7px clamp(5px, .65cqw, 11px);
+  border: 1px solid #e6e9ed;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 2px #142a4310;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tech-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, .65cqw, 10px);
+  min-width: 0;
+}
+
+.tech-item-copy { min-width: 0; }
+.tech-name {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(.78rem, .96cqw, 1rem);
+  font-weight: 670;
+  line-height: 1.19;
+  overflow-wrap: anywhere;
+}
+
+.tech-logo {
+  flex: 0 0 auto;
+  width: clamp(26px, 2.28cqw, 36px);
+  height: clamp(26px, 2.28cqw, 36px);
+  object-fit: contain;
+}
+
+.tech-symbol { color: var(--deep-blue); }
+.tech-category-frontend .tech-item { min-height: 67px; }
+.tech-category-os .tech-list { grid-template-columns: minmax(0, 1fr); }
+.tech-category-os .tech-item { min-height: 54px; }
+.tech-category-os .tech-item-main { justify-content: flex-start; }
+.tech-category-os .tech-item-with-children {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+}
+
+.tech-category-os .tech-sublist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.tech-sublist .tech-item {
+  min-height: 45px;
+  padding: 3px 1px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tech-category-os .tech-sublist .tech-item-main { flex-direction: column; justify-content: center; gap: 4px; text-align: center; }
+.tech-sublist .tech-logo { width: 24px; height: 24px; }
+.tech-sublist .tech-name { font-size: .68rem; }
+
+.tech-category-servers .tech-list { align-items: stretch; }
+.tech-category-servers .tech-item { min-height: 60px; }
+.tech-category-servers small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .7rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+:is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-item-main {
+  flex-direction: column;
+  text-align: center;
+}
+
+:is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-item { min-height: 88px; }
+:is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-name { font-size: clamp(.75rem, .9cqw, .94rem); }
+:is(.tech-category-design, .tech-category-version, .tech-category-tools) .tech-logo {
+  width: clamp(30px, 2.8cqw, 44px);
+  height: clamp(30px, 2.8cqw, 44px);
+}
+
+.tech-category-database .tech-category-content { display: grid; gap: 8px; }
+.tech-db-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-items: start; }
+.tech-db-group + .tech-db-group { padding-top: 8px; border-top: 1px solid var(--tech-line); }
+.tech-db-group h4 {
+  width: fit-content;
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e0eaf5;
+  color: var(--deep-blue);
+  font-size: .72rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.tech-category-database .tech-item { min-height: 72px; }
+.tech-db-group:first-child .tech-item:first-child .tech-logo { width: min(100%, 58px); }
+.tech-db-group:last-child .tech-item { min-height: 44px; }
+.tech-db-group:last-child .tech-item-main { flex-direction: row; justify-content: flex-start; }
+
+@media (hover: hover) and (pointer: fine) {
+  .tech-item:not(.tech-item-with-children):hover {
+    transform: translateY(-2px);
+    border-color: #a9bfd4;
+    box-shadow: 0 3px 7px #4965831c;
+  }
+  .tech-sublist .tech-item:not(.tech-item-with-children):hover { box-shadow: none; }
+}
+
+@container tech-environment (min-width: 630px) {
+  .tech-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-category-design .tech-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tech-category-version .tech-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tech-category-tools .tech-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tech-db-group:last-child .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tech-environment (min-width: 790px) {
+  .tech-db-group:first-child .tech-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container tech-environment (min-width: 855px) {
+  :is(.tech-category-backend, .tech-category-frontend) .tech-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tech-category-design .tech-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@container tech-environment (min-width: 1180px) {
+  .tech-categories {
+    grid-template-columns: repeat(48, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+  }
+  .tech-category-backend { grid-column: 1 / span 20; grid-row: 1 / span 2; }
+  .tech-category-frontend { grid-column: 21 / span 16; grid-row: 1 / span 2; }
+  .tech-category-os { grid-column: 37 / -1; grid-row: 1; }
+  .tech-category-servers { grid-column: 37 / -1; grid-row: 2; }
+  .tech-category-design { grid-column: 1 / span 13; }
+  .tech-category-version { grid-column: 14 / span 10; }
+  .tech-category-database { grid-column: 24 / span 13; }
+  .tech-category-tools { grid-column: 37 / -1; }
+  :is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) {
+    grid-row: 3;
+    min-height: 208px;
+    margin-top: 14px;
+  }
+  .tech-category-backend .tech-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tech-category-frontend .tech-list { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 16px; }
+  .tech-category-frontend .tech-item { grid-column: span 3; }
+  .tech-category-frontend .tech-item:nth-child(n+5) { grid-column: span 4; }
+  :is(.tech-category-backend, .tech-category-frontend) .tech-item { padding-inline: clamp(4px, calc(1.2cqw - 9px), 9px); }
+  :is(.tech-category-backend, .tech-category-frontend) .tech-item-main { gap: 6px; }
+  :is(.tech-category-backend, .tech-category-frontend) .tech-logo {
+    width: clamp(21px, 2.15cqw, 33px);
+    height: clamp(21px, 2.15cqw, 33px);
+  }
+  :is(.tech-category-backend, .tech-category-frontend) .tech-name { font-size: clamp(.73rem, .94cqw, .96rem); }
+  .tech-category-frontend .tech-item { padding-inline: 3px; }
+  .tech-category-frontend .tech-name { font-size: clamp(.69rem, .85cqw, .84rem); }
+  .tech-category-frontend .tech-item-main { gap: 4px; }
+  .tech-category-frontend .tech-logo { width: clamp(19px, 1.65cqw, 27px); height: clamp(19px, 1.65cqw, 27px); }
+  .tech-category-frontend .tech-category-content { padding-top: 24px; }
+
+  .tech-category-os .tech-category-content,
+  .tech-category-servers .tech-category-content { padding-block: 9px 10px; }
+  .tech-category-os .tech-item { min-height: 46px; }
+  .tech-category-os .tech-item-with-children { min-height: 58px; }
+  .tech-category-servers .tech-item { padding-block: 6px; }
+  .tech-category-servers .tech-item-main { gap: 6px; }
+  .tech-category-servers .tech-logo { width: 31px; height: 31px; }
+
+  :is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-category-bar {
+    min-height: 51px;
+    padding-inline: 13px;
+    gap: 9px;
+  }
+  :is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-category-bar p {
+    padding-inline-start: 9px;
+    font-size: .79rem;
+  }
+  :is(.tech-category-design, .tech-category-version, .tech-category-tools) .tech-category-content {
+    padding: 26px clamp(8px, .75cqw, 13px) 14px;
+  }
+  :is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-item { padding-inline: 3px; }
+  :is(.tech-category-design, .tech-category-version, .tech-category-database, .tech-category-tools) .tech-name {
+    font-size: clamp(.7rem, .82cqw, .86rem);
+  }
+
+  .tech-category-design .tech-category-content { padding-inline: 8px; }
+  .tech-category-design .tech-list { gap: 5px; }
+  .tech-category-design .tech-item { padding-inline: 1px; }
+  .tech-category-design .tech-name { letter-spacing: -.015em; }
+
+  .tech-db-group:first-child .tech-list {
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.18fr) minmax(0, .86fr) minmax(0, 1.16fr);
+  }
+  .tech-category-database .tech-category-content { padding: 12px 10px; }
+  .tech-category-database .tech-item { min-height: 92px; }
+  .tech-db-group:last-child .tech-item { min-height: 44px; }
+  .tech-db-group:last-child .tech-list { grid-template-columns: max-content; }
+  .tech-db-group:last-child .tech-item { padding-inline: 8px; }
+}
+
+@container tech-environment (1180px <= width <= 1245px) {
+  .tech-category-frontend .tech-item { padding-inline: 2px; }
+  .tech-category-frontend .tech-item-main { gap: 3px; }
+}
+
+@container tech-environment (1180px <= width <= 1215px) {
+  .tech-category-design .tech-list {
+    grid-template-columns: minmax(0, .85fr) minmax(0, .87fr) minmax(0, .91fr) minmax(0, 1.22fr) minmax(0, 1.15fr);
+  }
+}
+
+@media (max-width: 1050px) {
+  .tech-hero-photo { width: 69%; object-position: 90% 74%; mask-image: linear-gradient(90deg, transparent 12%, #000 61%); }
+  .tech-intro { max-width: 440px; }
+}
+
+@media (max-width: 689px) {
+  .tech-hero { min-height: 215px; }
+  .tech-hero-photo { display: none; }
+  .tech-hero-copy { padding-block: 27px 31px; }
+  .tech-environment-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 9px;
+    row-gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tech-environment-heading svg { width: 27px; height: 27px; }
+  .tech-environment-heading p { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; }
+}
+
+@media (min-width: 510px) and (max-width: 689px) {
+  .tech-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tech-category-servers .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-item { transition: none; }
+  .tech-item:not(.tech-item-with-children):hover { transform: none; }
+}
