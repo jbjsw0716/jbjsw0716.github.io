@@ -82,7 +82,7 @@ export const projects = [
     learnings: ['화면마다 목적을 구분하고, 여러 브라우저와 화면 크기에서 초기부터 확인할 필요를 배웠습니다.'],
     image: { src: petAmigo, alt: '반려동물 AMIGO 웹페이지 디자인 및 구현 과정 발표 자료', caption: 'AMIGO 발표 자료' },
     links: [
-      { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/2st-Project', icon: 'github' },
+      { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/pet-amigo', icon: 'github' },
       { label: '시연 영상 보기', url: 'https://youtu.be/At1nh1iG75c', icon: 'play' },
     ],
   },
@@ -103,7 +103,7 @@ export const projects = [
     implementation: ['영화 정보를 저장하고 조회하기 위한 데이터 구조를 설계했습니다.'],
     image: { src: amigo, alt: '', caption: '영화 커뮤니티를 표현한 대표 이미지' },
     links: [
-      { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/Final-Project', icon: 'github' },
+      { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/movie-community-amigo', icon: 'github' },
       { label: '시연 영상 보기', url: 'https://youtu.be/dT4tVgNpvo4', icon: 'play' },
     ],
   },

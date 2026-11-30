@@ -77,6 +77,6 @@ export const learningEntries = [
     tags: ['Java', 'JDBC', 'MySQL'],
     stack: ['Java', 'JDBC', 'MySQL', 'JSON 공공데이터', 'Eclipse'],
     image: { src: movieDetail, alt: '영화 상세 정보 조회 실습 포트폴리오 산출물', caption: '영화 상세 정보 조회 실습 자료' },
-    url: 'https://github.com/jbjsw0716/1st-Project',
+    url: 'https://github.com/jbjsw0716/movie-detail-viewer',
   },
 ]
