@@ -1,5 +1,14 @@
 export const learningCases = {
   "cine21-db": {
+    summary: {
+      title: "동률 영화도 담는 장르별 관객 수 1위 조회",
+      evidence: "씨네21_검증 쿼리.sql · 영화 DB 물리 모델",
+      rows: [
+        ["실습 목표", "씨네21 영화·장르·리뷰 데이터를 관계형 모델로 설계"],
+        ["적용한 방법", "장르별로 RANK()를 매긴 뒤 순위가 1인 행을 선택했습니다."],
+        ["확인 결과", "같은 장르에서 관객 수가 같으면 동률 영화가 모두 결과에 남는 쿼리를 작성했습니다."],
+      ],
+    },
     "topic": "씨네21 주간 랭킹과 영화 리뷰를 관계형 데이터로 모델링",
     "team": "1인 실습",
     "role": "논리·물리 ERD, 테이블과 제약조건, 데이터 적재 및 검증 쿼리 작성",
@@ -31,6 +40,15 @@ export const learningCases = {
     }
   },
   "oracle-training": {
+    summary: {
+      title: "같은 과정의 중복 개설을 DB에서 막기",
+      evidence: "개설 과정 테이블 DDL · 최종 테스트 자료",
+      rows: [
+        ["참여", "팀장 · 요구사항 정리와 ERD·DDL 설계"],
+        ["적용한 방법", "과정 번호, 강의실 번호, 시작일을 묶어 복합 고유 제약을 뒀습니다."],
+        ["확인 결과", "최종 테스트에서 같은 조합의 재등록이 ORA-00001로 거절됐습니다."],
+      ],
+    },
     "topic": "교육센터 과정 개설, 수강 등록과 출결·성적 관리",
     "team": "5인 팀",
     "role": "팀장으로 요구사항을 정리하고, 팀과 함께 ERD와 DDL을 설계",
@@ -64,6 +82,15 @@ export const learningCases = {
     }
   },
   "java-bowling": {
+    summary: {
+      title: "10프레임의 보너스 투구 규칙 구현",
+      evidence: "Frame.java · 팀 시연 화면",
+      rows: [
+        ["담당", "BowlingGame.java, Frame.java, Player.java"],
+        ["적용한 방법", "마지막 프레임에서만 스트라이크·스페어 뒤에 보너스 투구를 허용했습니다."],
+        ["확인 결과", "팀 시연에서 보너스 투구를 포함해 퍼펙트게임 300점이 출력됐습니다."],
+      ],
+    },
     "topic": "볼링 규칙에 따른 콘솔 점수 기록과 조회",
     "role": "경기·프레임·선수 모델 구현 (BowlingGame.java, Frame.java, Player.java)",
     "intent": "경기, 선수, 프레임을 나눠 보고, 투구 결과에 따라 다음 입력을 받는 조건을 객체로 표현하기 좋은 주제였습니다.",
@@ -97,6 +124,15 @@ export const learningCases = {
     }
   },
   "todo": {
+    summary: {
+      title: "같은 제목의 할 일도 한 건씩 수정",
+      evidence: "TodoMapper.xml · Todo List 실습 자료",
+      rows: [
+        ["실습 목표", "제목이 같은 할 일이 있어도 선택한 항목만 수정"],
+        ["적용한 방법", "한 건을 조회하고 수정할 때 할 일 번호인 tno를 조건으로 사용했습니다."],
+        ["확인 범위", "제목이 같아도 수정 조건에는 선택한 번호만 들어갑니다."],
+      ],
+    },
     "topic": "할 일과 마감일, 완료 상태를 관리하는 웹 게시판",
     "team": "1인 실습",
     "role": "할 일 목록·등록·조회·수정·삭제, Oracle 연동",
@@ -129,6 +165,15 @@ export const learningCases = {
     }
   },
   "employee-board": {
+    summary: {
+      title: "요청 종류에 따라 사원 관리 기능을 분리",
+      evidence: "EmployeeServlet.java · 사원 관리 실습 자료",
+      rows: [
+        ["실습 목표", "MVC2 구조로 사원 정보의 등록·수정·삭제 처리"],
+        ["적용한 방법", "ActionFactory에서 요청에 맞는 Action을 선택하고 Servlet이 실행하도록 나눴습니다."],
+        ["확인 범위", "등록·수정·삭제 처리를 각 Action에서 확인할 수 있습니다."],
+      ],
+    },
     "topic": "MVC2 구조를 적용한 사원 정보 관리",
     "team": "1인 실습",
     "role": "사원 정보 CRUD, Servlet 요청 분기, DAO와 JSP 화면 연결",
@@ -161,6 +206,15 @@ export const learningCases = {
     }
   },
   "movie-detail": {
+    summary: {
+      title: "영화 조회 결과의 열 수에 맞춰 출력",
+      evidence: "MovieTable.java · 영화 상세 정보 실습 자료",
+      rows: [
+        ["실습 목표", "영화 공공데이터를 DB에 저장하고 콘솔에서 조회"],
+        ["적용한 방법", "ResultSetMetaData에서 실제 열 개수를 읽어 반복 범위를 정했습니다."],
+        ["확인 범위", "코드에서 조회 결과에 들어 있는 열을 모두 출력합니다."],
+      ],
+    },
     "topic": "영화 공공데이터를 저장하고 콘솔에서 조회",
     "team": "1인 실습",
     "role": "JSON 처리, MySQL 데이터 모델링과 JDBC 조회·출력",

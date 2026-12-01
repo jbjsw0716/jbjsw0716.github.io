@@ -1,12 +1,13 @@
+import { useId } from 'react'
 import { CatalogResources } from '../components/CatalogParts'
 import { entryFigures } from '../data/entryFigures'
 import { learningCases } from '../data/learningCases'
 import { projectCases } from '../data/projectCases'
 
-function DetailSection({ title, children }) {
+function DetailSection({ title, children, headingId }) {
   return (
     <section className="detail-section">
-      <h3>{title}</h3>
+      <h3 id={headingId} tabIndex={headingId ? -1 : undefined}>{title}</h3>
       <div>{children}</div>
     </section>
   )
@@ -41,7 +42,34 @@ function CodeExcerpt({ code }) {
   )
 }
 
-function CaseDetails({ item, image, isLearning }) {
+function CaseSummary({ summary, workHeadingId }) {
+  const summaryHeadingId = useId()
+
+  function goToWork() {
+    const heading = document.getElementById(workHeadingId)
+    heading?.focus({ preventScroll: true })
+    heading?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+
+  return (
+    <section className="case-summary" aria-labelledby={summaryHeadingId}>
+      <p className="case-summary-label">핵심 요약</p>
+      <h3 id={summaryHeadingId}>{summary.title}</h3>
+      <dl className="case-summary-rows">
+        {summary.rows.map(([label, text]) => (
+          <div key={label}><dt>{label}</dt><dd>{text}</dd></div>
+        ))}
+      </dl>
+      <details className="case-summary-evidence">
+        <summary>근거 보기</summary>
+        <p>{summary.evidence}</p>
+        <button className="case-summary-jump inline-link" type="button" onClick={goToWork}>구현 내용으로 이동</button>
+      </details>
+    </section>
+  )
+}
+
+function CaseDetails({ item, image, isLearning, role, workHeadingId }) {
   const { intent, design, work, issue, reflection } = item
   return (
     <>
@@ -52,8 +80,9 @@ function CaseDetails({ item, image, isLearning }) {
           <Figures figures={design.figures} cover={design.cover ? { ...image, zoom: true } : undefined} />
         </DetailSection>
       )}
-      <DetailSection title={work.label ?? (isLearning ? '실습 구현' : '담당 기능')}>
+      <DetailSection title={work.label ?? (isLearning ? '실습 구현' : '담당 기능')} headingId={workHeadingId}>
         <h4>{work.title}</h4>
+        {role && <p className="case-role"><strong>담당 범위</strong> {role}</p>}
         <p>{work.text}</p>
         <Figures figures={work.figures} cover={work.cover ? image : undefined} />
         {work.code && <CodeExcerpt code={work.code} />}
@@ -82,17 +111,20 @@ function CaseDetails({ item, image, isLearning }) {
 }
 
 export function EntryDetails({ entry, isLearning }) {
+  const workHeadingId = useId()
   const item = (isLearning ? learningCases : projectCases)[entry.id]
+  const role = item?.role ?? entry.role
   const facts = [
     ['주제', item?.topic, 'project-fact-wide'],
     ['소속 및 과정', entry.institution], ['진행 기간', entry.period],
-    ['참여 인원', item?.team ?? entry.team], ['담당 역할', item?.role ?? entry.role, 'project-fact-wide'],
+    ['참여 인원', item?.team ?? entry.team], ['담당 역할', item?.summary ? undefined : role, 'project-fact-wide'],
   ].filter(([, value]) => value)
   const hasLinks = entry.links?.some(({ url }) => url) ?? Boolean(entry.url)
 
   return (
     <div className="entry-detail">
       <p className="entry-overview">{entry.description}</p>
+      {item?.summary && <CaseSummary summary={item.summary} workHeadingId={workHeadingId} />}
       {facts.length > 0 && (
         <DetailSection title="개요">
           <dl className="project-facts">
@@ -105,7 +137,8 @@ export function EntryDetails({ entry, isLearning }) {
       <DetailSection title="기술 스택">
         <ul className="tags detail-tags">{entry.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
       </DetailSection>
-      {item ? <CaseDetails item={item} image={entry.image} isLearning={isLearning} /> : (
+      {item ? <CaseDetails item={item} image={entry.image} isLearning={isLearning}
+        role={item.summary ? role : undefined} workHeadingId={item.summary ? workHeadingId : undefined} /> : (
         entry.image && <DetailSection title="대표 이미지"><Figures cover={entry.image} /></DetailSection>
       )}
       {entry.features?.length > 0 && (
