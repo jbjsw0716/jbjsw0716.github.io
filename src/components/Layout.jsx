@@ -57,6 +57,31 @@ export function ContactLinks() {
   )
 }
 
+function FooterQrLinks() {
+  return (
+    <ul className="footer-qr-list" aria-label="QR 코드">
+      {profile.footerQrLinks.map(({ label, url, image }) => (
+        <li key={label}>
+          {url && image ? (
+            <a className="footer-qr-item" href={url}>
+              <img className="footer-qr-tile" src={image} width="104" height="104" alt="" loading="lazy" />
+              <span>{label}</span>
+            </a>
+          ) : (
+            <div className="footer-qr-item">
+              <span className="footer-qr-tile footer-qr-placeholder">
+                <Icon name="file" size={22} />
+                준비 중
+              </span>
+              <span>{label}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Footer() {
   return (
     <footer className="site-footer" id="contact" tabIndex={-1} aria-label="포트폴리오 푸터">
@@ -76,6 +101,7 @@ export function Footer() {
               <ul>{navItems.slice(1).map(([path, label]) => <li key={path}><a href={`#${path}`}>{label}</a></li>)}</ul>
             </nav>
           </div>
+          <FooterQrLinks />
         </div>
         <p className="copyright" lang="en">Copyright © {new Date().getFullYear()} {profile.englishName}. All rights reserved.</p>
       </div>

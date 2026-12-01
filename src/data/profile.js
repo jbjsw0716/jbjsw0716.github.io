@@ -1,4 +1,5 @@
 import portrait from '../assets/images/profile-sanguk.webp'
+import portfolioQr from '../assets/images/portfolio-qr.png'
 
 export const profile = {
   name: '정상욱',
@@ -10,6 +11,10 @@ export const profile = {
   email: 'jbjsw0716@gmail.com',
   githubHandle: 'jbjsw0716',
   github: 'https://github.com/jbjsw0716',
+  footerQrLinks: [
+    { label: '모바일 포트폴리오 보기', url: 'https://jbjsw0716.github.io/#/', image: portfolioQr },
+    { label: '이력서 보기', url: null, image: null },
+  ],
 }
 
 export const career = [

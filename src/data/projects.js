@@ -11,12 +11,13 @@ const smartChairTitle = '자세인식과 압력센서를 이용한 스마트 체
 export const projects = [
   {
     id: 'ieum',
+    featured: true,
     institution: '쌍용교육센터',
     type: '팀 프로젝트',
     tone: 'cool',
     title: '이음 (IEUM)',
     description: '근태, 전자결재, IT 지원을 한곳에서 처리하는 사내 그룹웨어입니다.',
-    period: '2026.10.26 ~ 2026.11.12',
+    period: '2026.10.26 ~ 2026.11.13',
     team: '6인 팀',
     role: 'DB 리드로 스키마와 공통 코드, 시연 데이터를 설계했습니다. IT 티켓, 자산 지급·회수, 지점 관리 구현을 맡았습니다.',
     tags: ['Spring MVC', 'MyBatis', 'Oracle'],

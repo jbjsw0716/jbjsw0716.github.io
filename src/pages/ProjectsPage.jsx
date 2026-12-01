@@ -1,4 +1,4 @@
-import { Check, CodeXml, Layers3, ListChecks, Monitor, TrendingUp, UserRound, UsersRound } from 'lucide-react'
+import { Check, CodeXml, Layers3, ListChecks, Monitor, Star, TrendingUp, UserRound, UsersRound } from 'lucide-react'
 import { CatalogDetailLink, CatalogHero, CatalogImage, CatalogLink, CatalogResources, CatalogTags } from '../components/CatalogParts'
 import { projects } from '../data/projects'
 import { projectCases } from '../data/projectCases'
@@ -16,20 +16,25 @@ function ProjectFact({ icon: Glyph, label, children }) {
 }
 
 function ProjectCard({ project }) {
-  const { title, description, type, institution, status, features, image, tags, stack } = project
+  const { title, description, type, institution, status, featured, features, image, tags, stack } = project
   const detail = projectCases[project.id]
   const role = detail?.role ?? project.role
   const overview = detail?.topic ?? project.overview
   const technologies = tags?.length ? tags : stack
 
   return (
-    <article className="catalog-project-card catalog-panel">
+    <article className={`catalog-project-card catalog-panel${featured ? ' catalog-project-featured' : ''}`}>
       <CatalogLink entry={project} section="projects" className="catalog-project-media catalog-media"
         aria-label={`${title} 이미지로 상세 보기`}><CatalogImage image={image} /></CatalogLink>
       <div className="catalog-project-copy">
         <div className="catalog-project-heading">
           <h2><CatalogLink entry={project} section="projects">{title}</CatalogLink></h2>
-          <div className="catalog-meta">{type && <span>{type}</span>}{institution && <span>{institution}</span>}{status && <span>{status}</span>}</div>
+          <div className="catalog-meta">
+            {type && <span>{type}</span>}
+            {institution && <span>{institution}</span>}
+            {featured && <span className="project-featured-badge"><Star size={12} aria-hidden="true" />대표 프로젝트</span>}
+            {status && <span className={status === '개발 중' ? 'project-status-active' : undefined}>{status}</span>}
+          </div>
         </div>
         <p className="catalog-project-description">{description}</p>
         <dl className="catalog-project-facts">
