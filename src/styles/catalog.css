@@ -142,7 +142,7 @@
 .catalog-video-links {
   padding: 5px;
   list-style: none;
-  border: 1px solid var(--catalog-border);
+  border: 1px solid var(--catalog-border, var(--border));
   border-radius: 10px;
   background: #fff;
   box-shadow: 0 8px 24px #1d3c5b26;
@@ -160,6 +160,11 @@
   font-weight: 650;
 }
 .catalog-video-links a:hover, .catalog-video-links a:focus-visible { background: #e9f1fa; }
+
+@media (max-width: 767px) {
+  .catalog-video-menu { display: contents; }
+  .catalog-video-panel { position: static; flex: 1 0 100%; width: auto; padding: 0; }
+}
 
 @media (max-width: 640px) {
   .catalog-hero-content { padding-block: 24px 86px; }

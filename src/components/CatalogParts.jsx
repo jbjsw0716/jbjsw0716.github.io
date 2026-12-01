@@ -48,7 +48,7 @@ export function CatalogDetailLink({ entry, section, compact = false }) {
 
 const resourceLabels = { github: 'GitHub', play: '시연 영상' }
 
-function CatalogVideoMenu({ title, videos }) {
+function CatalogVideoMenu({ title, videos, buttonClassName }) {
   const [openMode, setOpenMode] = useState(null)
   const menu = useRef(null)
   const trigger = useRef(null)
@@ -63,10 +63,9 @@ function CatalogVideoMenu({ title, videos }) {
 
     function dismissOnEscape(event) {
       if (event.key !== 'Escape') return
-      if (menu.current.contains(document.activeElement)) {
-        event.preventDefault()
-        trigger.current.focus()
-      }
+      const menuHasFocus = menu.current.contains(document.activeElement)
+      if (menuHasFocus || menu.current.closest('dialog[open]')) event.preventDefault()
+      if (menuHasFocus) trigger.current.focus()
       setOpenMode(null)
     }
 
@@ -89,7 +88,7 @@ function CatalogVideoMenu({ title, videos }) {
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMode(null)
       }}>
-      <button className="catalog-action catalog-video-toggle" type="button" ref={trigger}
+      <button className={`${buttonClassName} catalog-video-toggle`} type="button" ref={trigger}
         aria-expanded={Boolean(openMode)} aria-controls={listId} aria-label={`${title} 시연 영상 ${videos.length}개`}
         onClick={() => setOpenMode((mode) => mode === 'pinned' ? null : 'pinned')}>
         <Icon name="play" size={17} />시연 영상<ChevronDown size={14} aria-hidden="true" />
@@ -109,21 +108,25 @@ function CatalogVideoMenu({ title, videos }) {
   )
 }
 
-export function CatalogResources({ entry }) {
-  const links = entry.links ?? (entry.url ? [{ url: entry.url, icon: 'github' }] : [])
-  const available = links.filter(({ icon, url }) => resourceLabels[icon] && url)
+export function CatalogResources({ entry, detail = false }) {
+  const links = entry.links ?? (entry.url ? [{ label: 'GitHub 저장소', url: entry.url, icon: 'github' }] : [])
+  const available = links.filter(({ icon, url }) => url && (detail || resourceLabels[icon]))
   const videos = available.filter(({ icon }) => icon === 'play')
   const groupedVideos = videos.length > 1
+  const buttonClassName = detail ? 'button button-secondary' : 'catalog-action'
 
   return (
     <>
-      {available.filter(({ icon }) => !groupedVideos || icon !== 'play').map(({ icon, url }) => (
-        <a className="catalog-action" href={url} key={url} target="_blank" rel="noopener noreferrer"
-          aria-label={`${entry.title} ${resourceLabels[icon]} (새 탭)`}>
-          <Icon name={icon} size={17} />{resourceLabels[icon]}
-        </a>
-      ))}
-      {groupedVideos && <CatalogVideoMenu title={entry.title} videos={videos} />}
+      {available.filter(({ icon }) => !groupedVideos || icon !== 'play').map(({ label, icon, url }) => {
+        const text = detail ? label : resourceLabels[icon]
+        return (
+          <a className={buttonClassName} href={url} key={url} target="_blank" rel="noopener noreferrer"
+            aria-label={`${detail ? text : `${entry.title} ${text}`} (새 탭)`}>
+            <Icon name={icon || 'external'} size={detail ? 19 : 17} />{text}
+          </a>
+        )
+      })}
+      {groupedVideos && <CatalogVideoMenu title={entry.title} videos={videos} buttonClassName={buttonClassName} />}
     </>
   )
 }

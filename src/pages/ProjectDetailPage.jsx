@@ -1,4 +1,4 @@
-import { Icon } from '../components/Icon'
+import { CatalogResources } from '../components/CatalogParts'
 import { entryFigures } from '../data/entryFigures'
 import { learningCases } from '../data/learningCases'
 import { projectCases } from '../data/projectCases'
@@ -88,7 +88,7 @@ export function EntryDetails({ entry, isLearning }) {
     ['소속 및 과정', entry.institution], ['진행 기간', entry.period],
     ['참여 인원', item?.team ?? entry.team], ['담당 역할', item?.role ?? entry.role, 'project-fact-wide'],
   ].filter(([, value]) => value)
-  const links = entry.links ?? (entry.url ? [{ label: 'GitHub 저장소', url: entry.url, icon: 'github' }] : [])
+  const hasLinks = entry.links?.some(({ url }) => url) ?? Boolean(entry.url)
 
   return (
     <div className="entry-detail">
@@ -120,13 +120,9 @@ export function EntryDetails({ entry, isLearning }) {
           </ul>
         </DetailSection>
       )}
-      {links.length > 0 && (
+      {hasLinks && (
         <DetailSection title="관련 링크">
-          <div className="actions">
-            {links.map(({ label, url, icon }) => (
-              <a className="button button-secondary" key={url} href={url} target="_blank" rel="noopener noreferrer"><Icon name={icon || 'external'} size={19} /> {label}</a>
-            ))}
-          </div>
+          <div className="actions"><CatalogResources entry={entry} detail /></div>
         </DetailSection>
       )}
     </div>

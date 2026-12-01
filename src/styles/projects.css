@@ -113,8 +113,6 @@
   .catalog-project-card { grid-template-columns: minmax(0, 1fr); }
   .catalog-project-actions { gap: 6px; }
   .catalog-project-actions .catalog-action { padding-inline: 9px; }
-  .catalog-project-actions .catalog-video-menu { display: contents; }
-  .catalog-project-actions .catalog-video-panel { position: static; flex: 1 0 100%; width: auto; padding: 0; }
   .catalog-project-media, .catalog-project-list > li:nth-child(even) .catalog-project-media { grid-column: 1; grid-row: 1; }
   .catalog-project-copy, .catalog-project-list > li:nth-child(even) .catalog-project-copy { grid-column: 1; grid-row: 2; }
 }
