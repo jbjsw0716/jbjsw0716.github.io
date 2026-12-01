@@ -15,6 +15,7 @@ export const learningEntries = [
     tags: ['Oracle', 'SQL', 'eXERD'],
     stack: ['Oracle', 'SQL DDL·DML', 'JOIN·GROUP BY', 'eXERD'],
     image: { src: cine21, alt: '씨네21 영화 데이터베이스의 물리 모델링', caption: '씨네21 DB 물리 모델' },
+    url: 'https://github.com/jbjsw0716/cine21-movie-db',
   },
   {
     id: 'oracle-training',
@@ -26,6 +27,7 @@ export const learningEntries = [
     tags: ['Oracle 21c XE', 'PL/SQL', 'eXERD'],
     stack: ['Oracle 21c XE', 'ANSI SQL', 'PL/SQL', 'SQL Developer', 'eXERD'],
     image: { src: oracleModel, alt: '쌍용교육센터 운영 관리 시스템 최종 ERD', caption: '교육센터 운영 관리 시스템 ERD' },
+    url: 'https://github.com/jbjsw0716/training-center-management-db',
   },
   {
     id: 'java-bowling',
@@ -36,6 +38,7 @@ export const learningEntries = [
     tags: ['Java', '객체지향', '파일 입출력'],
     stack: ['Java', '객체지향 모델링', '콘솔 입출력', 'Java I/O'],
     image: { src: bowling, alt: 'Java 콘솔 볼링 프로젝트 메뉴 구조도', caption: '볼링 점수 관리 프로그램 메뉴 구조도' },
+    url: 'https://github.com/jbjsw0716/bowling-score-manager',
   },
   {
     id: 'todo',

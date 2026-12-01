@@ -37,6 +37,7 @@ export const projects = [
     stack: ['React', 'Vite', 'CSS', 'Web App Manifest', 'Service Worker', 'localStorage'],
     features: ['미니홈피의 다이어리·사진·방명록과 스킨 선택', '공식 홈페이지의 공지·이야기, 아이템 상점, 주크박스', '상품·공지·이야기를 등록하고 상태를 바꾸는 운영자 화면'],
     image: { src: mapleMinihome, alt: '메이플듀 공개 미니홈피 봄이의 작은 방', caption: '공개 미니홈피 체험 화면' },
+    links: [{ label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/mapledew', icon: 'github' }],
   },
   {
     id: 'pettopia',
