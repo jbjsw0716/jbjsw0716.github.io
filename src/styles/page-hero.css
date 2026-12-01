@@ -1,0 +1,28 @@
+.page-hero-kicker {
+  width: fit-content;
+  padding: 2px 17px;
+  border-radius: 999px;
+  background: #c5d5e6;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.page-hero-title {
+  margin: 7px 0 15px;
+  font-size: clamp(2.65rem, 4.05vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+}
+
+.page-hero-description {
+  max-width: 520px;
+  color: var(--ink);
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid #537ea8;
+  font-size: clamp(.96rem, 1.2vw, 1.17rem);
+  font-weight: 620;
+  line-height: 1.53;
+}

@@ -81,7 +81,7 @@ const training = education.filter(({ kind }) => kind === 'training')
 export function AboutPage() {
   return (
     <div className="catalog-page about-page">
-      <CatalogHero kicker="소개" title="이력 및 주요 경험" image={heroImage}
+      <CatalogHero kicker="ABOUT" kickerLang="en" title="이력 및 주요 경험" image={heroImage}
         description="지금까지의 경력, 학습 과정, 취득 자격, 수상 내역을 정리하여 제가 걸어온 성장의 과정을 소개합니다." />
       <ResumeSection id="about-career" icon={BriefcaseBusiness} title="경력 사항" summary="총 2년 2개월"
         description="경력과 업무 경험을 통해 쌓아온 주요 역할과 수행 내용을 소개합니다.">

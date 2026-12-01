@@ -8,9 +8,9 @@ function TechHero() {
     <section className="tech-hero" aria-labelledby="tech-title">
       <img className="tech-hero-photo" src={workspace} alt="" width="1680" height="507" fetchPriority="high" />
       <div className="wrap tech-hero-copy">
-        <p className="tech-kicker" lang="en">TECH STACK</p>
-        <h1 id="tech-title">보유 기술</h1>
-        <p className="tech-intro">
+        <p className="page-hero-kicker tech-kicker" lang="en">TECH STACK</p>
+        <h1 id="tech-title" className="page-hero-title">보유 기술</h1>
+        <p className="page-hero-description tech-intro">
           Java 기반의 백엔드 개발부터 프론트엔드, 인프라, 협업 도구까지 프로젝트 개발과 운영에 활용한 주요 기술을 소개합니다.
         </p>
       </div>

@@ -27,32 +27,6 @@
 }
 
 .catalog-hero-content { padding-block: 28px 34px; }
-.catalog-hero-kicker {
-  width: fit-content;
-  margin-bottom: 7px;
-  padding: 2px 17px;
-  border-radius: 999px;
-  background: #c5d5e6;
-  color: var(--ink);
-  font-size: .9rem;
-  font-weight: 750;
-  line-height: 1.5;
-}
-.catalog-hero h1 {
-  font-size: clamp(2.55rem, 4.2vw, 4rem);
-  line-height: 1.18;
-}
-
-.catalog-hero-description {
-  max-width: 510px;
-  margin-top: 13px;
-  padding-inline-start: 14px;
-  border-inline-start: 2px solid #6f9cc6;
-  color: var(--body);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  line-height: 1.55;
-}
-
 .catalog-keywords, .catalog-tags {
   display: flex;
   flex-wrap: wrap;
@@ -162,7 +136,6 @@
     height: 132px;
     mask-image: linear-gradient(180deg, transparent, #000 49%);
   }
-  .catalog-hero-description { margin-top: 9px; }
   .catalog-keywords { margin-top: 13px; gap: 5px; }
   .catalog-keywords li { font-size: .76rem; }
 }

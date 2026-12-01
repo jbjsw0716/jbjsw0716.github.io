@@ -8,9 +8,9 @@ export function CatalogHero({ title, description, keywords, image, kicker, kicke
     <section className="catalog-hero" aria-labelledby="catalog-title">
       <img className="catalog-hero-image" src={image} alt="" fetchPriority="high" />
       <div className="wrap catalog-hero-content">
-        {kicker && <p className="catalog-hero-kicker" lang={kickerLang}>{kicker}</p>}
-        <h1 id="catalog-title">{title}</h1>
-        <p className="catalog-hero-description">{description}</p>
+        {kicker && <p className="page-hero-kicker catalog-hero-kicker" lang={kickerLang}>{kicker}</p>}
+        <h1 id="catalog-title" className="page-hero-title">{title}</h1>
+        <p className="page-hero-description catalog-hero-description">{description}</p>
         {keywords?.length > 0 && <ul className="catalog-keywords" role="list" aria-label="주요 키워드">
           {keywords.map(([Glyph, label]) => <li key={label}><Glyph size={17} aria-hidden="true" />{label}</li>)}
         </ul>}

@@ -15,8 +15,6 @@
   mask-image: linear-gradient(90deg, transparent 3%, #000 46%);
 }
 
-.about-page .catalog-hero-description { max-width: 565px; }
-
 .about-band { padding-block: clamp(26px, 3.2vw, 48px); }
 .about-band + .about-band { border-top: 1px solid #e5ebf2; }
 .about-band:nth-of-type(even) { background: #fbfcfd; }
@@ -181,7 +179,7 @@
   .about-section-heading > p { max-width: initial; margin-top: 0; }
   .about-section-heading > .about-date-badge { margin-top: 0; }
   .about-section-title { align-items: center; }
-  .about-page .catalog-hero-description { max-width: min(565px, 65%); }
+  .about-page .catalog-hero-description { max-width: min(520px, 65%); }
 }
 
 @media (max-width: 640px) {
