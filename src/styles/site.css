@@ -331,6 +331,7 @@ body:has(.site-modal[open]) { overflow: hidden; }
   .footer-qr-list { justify-self: start; margin-block: 4px; }
   .footer-row { grid-template-columns: 58px minmax(0, 1fr); }
   .footer-row ul { column-gap: 10px; }
+  .site-footer nav a { min-height: 44px; min-width: 32px; justify-content: center; }
   .entry-detail .detail-section { grid-template-columns: minmax(0, 1fr); }
   .brand { font-size: clamp(16px, 4.6vw, 20px); gap: 7px; }
   .brand img { width: 38px; }

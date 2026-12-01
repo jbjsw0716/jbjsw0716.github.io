@@ -124,7 +124,7 @@ export function EntryDetails({ entry, isLearning }) {
         <DetailSection title="관련 링크">
           <div className="actions">
             {links.map(({ label, url, icon }) => (
-              <a className="button button-secondary" key={url} href={url}><Icon name={icon || 'external'} size={19} /> {label}</a>
+              <a className="button button-secondary" key={url} href={url} target="_blank" rel="noopener noreferrer"><Icon name={icon || 'external'} size={19} /> {label}</a>
             ))}
           </div>
         </DetailSection>

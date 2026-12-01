@@ -1,4 +1,5 @@
-import { ArrowRight, Image as ImageIcon } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { ArrowRight, ChevronDown, Image as ImageIcon } from 'lucide-react'
 import { Icon } from './Icon'
 import { rememberListNavigation } from './PortfolioLists'
 import '../styles/catalog.css'
@@ -47,13 +48,82 @@ export function CatalogDetailLink({ entry, section, compact = false }) {
 
 const resourceLabels = { github: 'GitHub', play: '시연 영상' }
 
+function CatalogVideoMenu({ title, videos }) {
+  const [openMode, setOpenMode] = useState(null)
+  const menu = useRef(null)
+  const trigger = useRef(null)
+  const listId = useId()
+
+  useEffect(() => {
+    if (!openMode) return
+
+    function dismissOutside(event) {
+      if (!menu.current.contains(event.target)) setOpenMode(null)
+    }
+
+    function dismissOnEscape(event) {
+      if (event.key !== 'Escape') return
+      if (menu.current.contains(document.activeElement)) {
+        event.preventDefault()
+        trigger.current.focus()
+      }
+      setOpenMode(null)
+    }
+
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [openMode])
+
+  return (
+    <div className="catalog-video-menu" ref={menu}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setOpenMode((mode) => mode ?? 'hover')
+      }}
+      onPointerLeave={() => {
+        if (!menu.current.contains(document.activeElement)) setOpenMode((mode) => mode === 'hover' ? null : mode)
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMode(null)
+      }}>
+      <button className="catalog-action catalog-video-toggle" type="button" ref={trigger}
+        aria-expanded={Boolean(openMode)} aria-controls={listId} aria-label={`${title} 시연 영상 ${videos.length}개`}
+        onClick={() => setOpenMode((mode) => mode === 'pinned' ? null : 'pinned')}>
+        <Icon name="play" size={17} />시연 영상<ChevronDown size={14} aria-hidden="true" />
+      </button>
+      <div className="catalog-video-panel" id={listId} hidden={!openMode}>
+        <ul className="catalog-video-links" aria-label="시연 영상 목록">
+          {videos.map(({ label, url }) => (
+            <li key={url}>
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (새 탭)`}>
+                {label}<Icon name="external" size={15} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 export function CatalogResources({ entry }) {
   const links = entry.links ?? (entry.url ? [{ url: entry.url, icon: 'github' }] : [])
+  const available = links.filter(({ icon, url }) => resourceLabels[icon] && url)
+  const videos = available.filter(({ icon }) => icon === 'play')
+  const groupedVideos = videos.length > 1
 
-  return links.filter(({ icon, url }) => resourceLabels[icon] && url).map(({ icon, url }) => (
-    <a className="catalog-action" href={url} key={url} target="_blank" rel="noopener noreferrer"
-      aria-label={`${entry.title} ${resourceLabels[icon]} (새 탭)`}>
-      <Icon name={icon} size={17} />{resourceLabels[icon]}
-    </a>
-  ))
+  return (
+    <>
+      {available.filter(({ icon }) => !groupedVideos || icon !== 'play').map(({ icon, url }) => (
+        <a className="catalog-action" href={url} key={url} target="_blank" rel="noopener noreferrer"
+          aria-label={`${entry.title} ${resourceLabels[icon]} (새 탭)`}>
+          <Icon name={icon} size={17} />{resourceLabels[icon]}
+        </a>
+      ))}
+      {groupedVideos && <CatalogVideoMenu title={entry.title} videos={videos} />}
+    </>
+  )
 }
