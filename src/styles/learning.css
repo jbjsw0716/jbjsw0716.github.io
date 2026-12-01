@@ -3,11 +3,14 @@
 .learning-page .catalog-hero-image { object-position: right 60%; }
 .learning-page .catalog-keywords li { border-color: #ffffffb8; box-shadow: 0 2px 7px #28476711; }
 
-.learning-body { padding-block: clamp(22px, 3vw, 37px) clamp(38px, 5vw, 66px); }
+.learning-body {
+  --learning-grid-gap: clamp(16px, 1.75vw, 28px);
+  padding-block: clamp(22px, 3vw, 37px) clamp(38px, 5vw, 66px);
+}
 .learning-section { min-width: 0; scroll-margin-block-start: calc(var(--header-height) + 15px); }
 .learning-body > .learning-section + .learning-section, .learning-bottom {
-  margin-top: 22px;
-  padding-top: 18px;
+  margin-top: clamp(28px, 2.9vw, 46px);
+  padding-top: clamp(20px, 1.8vw, 28px);
   border-top: 1px solid var(--catalog-border);
 }
 
@@ -17,7 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 5px 14px;
-  margin-bottom: 11px;
+  margin-bottom: clamp(14px, 1.3vw, 22px);
 }
 
 .learning-heading-copy {
@@ -49,7 +52,7 @@
 
 .learning-recent-grid, .learning-category-grid, .learning-practice-grid, .learning-note-list {
   display: grid;
-  gap: 12px;
+  gap: var(--learning-grid-gap);
   list-style: none;
 }
 .learning-recent-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -146,7 +149,7 @@
 .learning-bottom {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--learning-grid-gap);
   align-items: start;
 }
 .learning-bottom .learning-heading { min-height: 51px; align-items: flex-start; }
@@ -160,7 +163,7 @@
   grid-template-columns: 45px minmax(0, 1fr) 17px;
   align-items: start;
   gap: 12px;
-  padding: 13px 3px;
+  padding: 17px 3px;
 }
 .learning-note:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
 .learning-note-icon { width: 45px; height: 45px; border-radius: 9px; }
@@ -179,7 +182,7 @@
 .learning-metrics dd { margin: 5px 0 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 800; }
 .learning-metrics dd span { font-size: .9rem; }
 
-.learning-growth-card { margin-top: 9px; padding: 13px 15px; }
+.learning-growth-card { margin-top: 15px; padding: 17px 15px; }
 .learning-growth-card h3 { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 1rem; }
 .learning-growth-card ul { display: grid; gap: 4px; list-style: none; }
 .learning-growth-card li { display: flex; align-items: baseline; gap: 7px; color: var(--body); font-size: .89rem; }

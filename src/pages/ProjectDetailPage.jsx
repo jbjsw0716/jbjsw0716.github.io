@@ -52,27 +52,31 @@ function CaseDetails({ item, image, isLearning }) {
           <Figures figures={design.figures} cover={design.cover ? { ...image, zoom: true } : undefined} />
         </DetailSection>
       )}
-      <DetailSection title={isLearning ? '실습 구현' : '담당 기능'}>
+      <DetailSection title={work.label ?? (isLearning ? '실습 구현' : '담당 기능')}>
         <h4>{work.title}</h4>
         <p>{work.text}</p>
         <Figures figures={work.figures} cover={work.cover ? image : undefined} />
-        <CodeExcerpt code={work.code} />
+        {work.code && <CodeExcerpt code={work.code} />}
       </DetailSection>
-      <DetailSection title={issue.kind ?? '트러블슈팅'}>
-        <h4>{issue.title}</h4>
-        <dl className="case-steps">
-          {[['문제', issue.problem], ['원인', issue.cause], ['해결', issue.solution], ['결과', issue.result]].map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-          ))}
-        </dl>
-        <Figures figures={issue.figures} />
-      </DetailSection>
-      <DetailSection title="회고">
-        <dl className="case-steps">
-          <div><dt>아쉬운 점</dt><dd>{reflection.limitation}</dd></div>
-          <div><dt>개선 계획</dt><dd>{reflection.next}</dd></div>
-        </dl>
-      </DetailSection>
+      {issue && (
+        <DetailSection title={issue.kind ?? '트러블슈팅'}>
+          <h4>{issue.title}</h4>
+          <dl className="case-steps">
+            {[['문제', issue.problem], ['원인', issue.cause], ['해결', issue.solution], ['결과', issue.result]].map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <Figures figures={issue.figures} />
+        </DetailSection>
+      )}
+      {reflection && (
+        <DetailSection title="회고">
+          <dl className="case-steps">
+            <div><dt>아쉬운 점</dt><dd>{reflection.limitation}</dd></div>
+            <div><dt>개선 계획</dt><dd>{reflection.next}</dd></div>
+          </dl>
+        </DetailSection>
+      )}
     </>
   )
 }
@@ -107,6 +111,13 @@ export function EntryDetails({ entry, isLearning }) {
       {entry.features?.length > 0 && (
         <DetailSection title="서비스 범위">
           <ul className="detail-list">{entry.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+        </DetailSection>
+      )}
+      {entry.awards?.length > 0 && (
+        <DetailSection title="수상">
+          <ul className="detail-list">
+            {entry.awards.map(({ name, period }) => <li key={name}>{name} ({period})</li>)}
+          </ul>
         </DetailSection>
       )}
       {links.length > 0 && (

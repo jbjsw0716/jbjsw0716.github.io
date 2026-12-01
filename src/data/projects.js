@@ -3,6 +3,10 @@ import amigo from '../assets/images/amigo.webp'
 import pettopia from '../assets/images/pettopia.webp'
 import petAmigo from '../assets/images/pet-amigo.webp'
 import mapleMinihome from '../assets/images/maple-minihome.webp'
+import smartChair from '../assets/images/smart-chair.webp'
+import { awards } from './profile'
+
+const smartChairTitle = '자세인식과 압력센서를 이용한 스마트 체어'
 
 export const projects = [
   {
@@ -87,6 +91,24 @@ export const projects = [
     links: [
       { label: 'GitHub 저장소', url: 'https://github.com/jbjsw0716/movie-community-amigo', icon: 'github' },
       { label: '시연 영상 보기', url: 'https://youtu.be/dT4tVgNpvo4', icon: 'play' },
+    ],
+  },
+  {
+    id: 'smart-chair',
+    institution: '강원대학교 삼척캠퍼스',
+    type: '졸업작품',
+    title: smartChairTitle,
+    description: '카메라와 좌판의 압력 센서로 앉은 자세를 구분하고, 잘못된 자세를 화면과 소리로 알려주는 의자입니다.',
+    period: '2022.03.02 ~ 2022.06.15',
+    team: '6인 팀',
+    role: '졸업작품 제작 참여 · 국내학술대회 논문 공동 저자',
+    tags: ['Raspberry Pi', 'Arduino', 'OpenPose', 'PyQt5'],
+    stack: ['Python', 'Raspberry Pi', 'Arduino', '압력 센서', 'OpenCV', 'OpenPose', 'scikit-learn', '로지스틱 회귀', 'UDP', 'PyQt5'],
+    features: ['카메라로 허리 기울기 계산', '좌판 센서 6개로 압력 분포 측정', '화면·스피커 자세 알림과 착석 통계'],
+    image: { src: smartChair, alt: '측면 카메라와 좌판 센서를 설치한 스마트 체어 시제품', caption: '졸업작품 발표자료 · 스마트 체어 시제품' },
+    awards: awards.filter(({ description }) => description.includes(smartChairTitle)),
+    links: [
+      { label: '시연 영상 보기', url: 'https://youtu.be/Uv2vXFUgr0Y', icon: 'play' },
     ],
   },
 ]
