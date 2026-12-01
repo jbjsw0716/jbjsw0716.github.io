@@ -47,8 +47,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .catalog-project-featured { animation: featured-emphasis 850ms ease-out; }
-  .project-status-active::before { animation: status-pulse 1.1s ease-out 2; }
+  .catalog-project-featured[data-emphasis-visible] { animation: featured-emphasis 850ms ease-out; }
+  [data-emphasis-visible] .project-status-active::before { animation: status-pulse 1.1s ease-out 2; }
 }
 @keyframes featured-emphasis {
   0%, 100% { border-color: #9eb7d0; }

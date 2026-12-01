@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Check, CodeXml, Layers3, ListChecks, Monitor, Star, TrendingUp, UserRound, UsersRound } from 'lucide-react'
 import { CatalogDetailLink, CatalogHero, CatalogImage, CatalogLink, CatalogResources, CatalogTags } from '../components/CatalogParts'
 import { projects } from '../data/projects'
@@ -17,13 +18,30 @@ function ProjectFact({ icon: Glyph, label, children }) {
 
 function ProjectCard({ project }) {
   const { title, description, type, institution, status, featured, features, image, tags, stack } = project
+  const inProgress = status === '개발 중'
+  const emphasisTarget = useRef(null)
+  const [emphasisVisible, setEmphasisVisible] = useState(false)
+
+  useEffect(() => {
+    const target = emphasisTarget.current
+    if (!target || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      setEmphasisVisible(true)
+      observer.disconnect()
+    })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+
   const detail = projectCases[project.id]
   const role = detail?.role ?? project.role
   const overview = detail?.topic ?? project.overview
   const technologies = tags?.length ? tags : stack
 
   return (
-    <article className={`catalog-project-card catalog-panel${featured ? ' catalog-project-featured' : ''}`}>
+    <article className={`catalog-project-card catalog-panel${featured ? ' catalog-project-featured' : ''}`}
+      ref={featured && !inProgress ? emphasisTarget : undefined} data-emphasis-visible={emphasisVisible || undefined}>
       <CatalogLink entry={project} section="projects" className="catalog-project-media catalog-media"
         aria-label={`${title} 이미지로 상세 보기`}><CatalogImage image={image} /></CatalogLink>
       <div className="catalog-project-copy">
@@ -33,7 +51,8 @@ function ProjectCard({ project }) {
             {type && <span>{type}</span>}
             {institution && <span>{institution}</span>}
             {featured && <span className="project-featured-badge"><Star size={12} aria-hidden="true" />대표 프로젝트</span>}
-            {status && <span className={status === '개발 중' ? 'project-status-active' : undefined}>{status}</span>}
+            {status && <span className={inProgress ? 'project-status-active' : undefined}
+              ref={inProgress ? emphasisTarget : undefined}>{status}</span>}
           </div>
         </div>
         <p className="catalog-project-description">{description}</p>
