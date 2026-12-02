@@ -65,6 +65,8 @@
   gap: 14px;
   padding: 15px 36px 15px 15px;
 }
+.learning-recent-copy { display: flex; min-width: 0; align-self: stretch; flex-direction: column; }
+.learning-recent-copy .catalog-tags { margin-top: auto; padding-top: 3px; }
 .learning-recent-card:hover, .learning-category:hover, .learning-practice-card:focus-within { border-color: #a8bfd7; }
 .learning-recent-card h3, .learning-practice-copy h3 {
   color: var(--ink);
@@ -130,20 +132,31 @@
   display: grid;
   height: 100%;
   grid-template-columns: minmax(0, .87fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   gap: 13px;
   padding: 13px;
 }
-.learning-practice-card .catalog-media { min-height: 142px; aspect-ratio: 4 / 3; align-self: center; }
-.learning-practice-copy { display: flex; min-width: 0; flex-direction: column; }
+.learning-practice-card .catalog-media { width: 100%; min-height: 0; aspect-ratio: 4 / 3; align-self: start; }
+.learning-practice-copy { min-width: 0; }
 .learning-practice-copy h3 { margin-top: 6px; }
-.learning-practice-footer, .learning-practice-actions {
-  display: flex;
-  align-items: center;
+.learning-practice-footer {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
   gap: 7px;
-  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--catalog-border);
 }
-.learning-practice-footer { margin-top: auto; justify-content: space-between; }
-.learning-practice-actions { margin-inline-start: auto; }
+.learning-practice-actions {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 7px;
+}
 .learning-practice-actions .catalog-action { font-size: .78rem; }
 
 .learning-bottom {
@@ -176,10 +189,10 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.learning-metrics > div { padding: 10px 12px; background: #f5f9fd; }
-.learning-metrics dt { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: .77rem; font-weight: 660; }
+.learning-metrics > div { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #f5f9fd; }
+.learning-metrics dt { display: flex; align-items: flex-start; gap: 5px; color: var(--muted); font-size: .77rem; font-weight: 660; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
 .learning-metrics dt svg, .learning-growth-card svg { color: var(--blue); }
-.learning-metrics dd { margin: 5px 0 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 800; }
+.learning-metrics dd { margin: auto 0 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 800; line-height: 1.22; }
 .learning-metrics dd span { font-size: .9rem; }
 
 .learning-growth-card { margin-top: 15px; padding: 17px 15px; }
@@ -193,6 +206,11 @@
 
 @media (max-width: 1060px) {
   .learning-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (881px <= width <= 1100px) {
+  .learning-practice-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  .learning-practice-card .catalog-media { aspect-ratio: 16 / 9; }
 }
 
 @media (max-width: 880px) {
@@ -211,6 +229,7 @@
 @media (768px <= width <= 960px) {
   .learning-recent-card {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 38px minmax(0, 1fr);
     gap: 8px;
     padding-inline: 13px;
   }
@@ -231,13 +250,12 @@
 }
 
 @media (max-width: 540px) {
-  .learning-practice-card { grid-template-columns: minmax(0, 1fr); }
+  .learning-practice-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
   .learning-practice-card .catalog-media { aspect-ratio: 16 / 9; }
   .learning-category-icon { width: 32px; height: 32px; }
   .learning-category-icon svg { width: 21px; height: 21px; }
   .learning-category { padding: 11px 8px; gap: 6px; }
   .learning-category-copy strong { font-size: .89rem; }
   .learning-metrics > div { padding: 8px 7px; }
-  .learning-metrics dt { align-items: flex-start; }
   .learning-metrics dt svg { width: 15px; height: 15px; }
 }

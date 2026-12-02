@@ -84,6 +84,9 @@ function CaseDetails({ item, image, isLearning, role, workHeadingId }) {
         <h4>{work.title}</h4>
         {role && <p className="case-role"><strong>담당 범위</strong> {role}</p>}
         <p>{work.text}</p>
+        {work.notes?.length > 0 && (
+          <ul className="detail-list">{work.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+        )}
         <Figures figures={work.figures} cover={work.cover ? image : undefined} />
         {work.code && <CodeExcerpt code={work.code} />}
       </DetailSection>
@@ -101,7 +104,8 @@ function CaseDetails({ item, image, isLearning, role, workHeadingId }) {
       {reflection && (
         <DetailSection title="회고">
           <dl className="case-steps">
-            <div><dt>아쉬운 점</dt><dd>{reflection.limitation}</dd></div>
+            {reflection.verification && <div><dt>팀 검증</dt><dd>{reflection.verification}</dd></div>}
+          <div><dt>아쉬운 점</dt><dd>{reflection.limitation}</dd></div>
             <div><dt>개선 계획</dt><dd>{reflection.next}</dd></div>
           </dl>
         </DetailSection>

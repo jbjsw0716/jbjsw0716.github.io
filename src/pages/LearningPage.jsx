@@ -71,7 +71,7 @@ function RecentLearning({ onShowAll }) {
           <li key={entry.id}>
             <CatalogLink entry={entry} section="learning" className="learning-recent-card catalog-panel">
               <StudyDate period={entry.period} />
-              <div>
+              <div className="learning-recent-copy">
                 <h3>{entry.title}</h3>
                 <p>{entry.description}</p>
                 <CatalogTags tags={entry.tags} />
@@ -117,11 +117,11 @@ function PracticeCard({ entry }) {
         <div className="catalog-meta"><span>{entry.type}</span>{entry.institution && <span>{entry.institution}</span>}</div>
         <h3><CatalogLink entry={entry} section="learning">{entry.title}</CatalogLink></h3>
         <p>{entry.description}</p>
-        <div className="learning-practice-footer">
-          <CatalogTags tags={entry.tags} />
-          <div className="learning-practice-actions">
-            <CatalogResources entry={entry} /><CatalogDetailLink entry={entry} section="learning" compact />
-          </div>
+      </div>
+      <div className="learning-practice-footer">
+        <CatalogTags tags={entry.tags} />
+        <div className="learning-practice-actions">
+          <CatalogResources entry={entry} /><CatalogDetailLink entry={entry} section="learning" compact />
         </div>
       </div>
     </article>
@@ -177,7 +177,7 @@ function LearningNotes({ all, onToggle }) {
 function LearningGrowth() {
   const metrics = [
     [CircleCheck, '학습 기록', learningEntries.length],
-    [ListChecks, '교육 과정 팀 프로젝트', teamCategory.entries.length],
+    [ListChecks, '팀 프로젝트', teamCategory.entries.length],
     [Layers3, '학습 카테고리', categories.length],
   ]
   const examples = [
