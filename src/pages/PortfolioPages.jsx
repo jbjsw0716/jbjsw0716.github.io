@@ -82,20 +82,20 @@ export function AboutPage() {
   return (
     <div className="catalog-page about-page">
       <CatalogHero kicker="ABOUT" kickerLang="en" title="이력 및 주요 경험" image={heroImage}
-        description="지금까지의 경력, 학습 과정, 취득 자격, 수상 내역을 정리하여 제가 걸어온 성장의 과정을 소개합니다." />
+        description="솔루션 운영과 기술지원 경력, 개발 교육 과정, 자격과 수상 내역을 정리했습니다." />
       <ResumeSection id="about-career" icon={BriefcaseBusiness} title="경력 사항" summary="총 2년 2개월"
-        description="경력과 업무 경험을 통해 쌓아온 주요 역할과 수행 내용을 소개합니다.">
+        description="회사별로 담당한 시스템과 주요 업무를 정리했습니다.">
         <div className="about-card about-career-card catalog-panel"><ResumeTimeline entries={career} heading="h3" /></div>
       </ResumeSection>
       <ResumeSection id="about-education" icon={GraduationCap} title={<>학력 및 <span className="about-keep-phrase">교육·훈련</span></>}
-        description="전공 학습과 실무 중심의 교육을 통해 개발 역량을 쌓아온 과정입니다.">
+        description="대학 전공과 개발 교육 과정에서 수행한 활동입니다.">
         <div className="about-card-pair">
           <ResumeCard icon={BookOpen} title="학력"><ResumeTimeline entries={schools} heading="h4" /></ResumeCard>
           <ResumeCard icon={Layers3} title="교육·훈련"><ResumeTimeline entries={training} heading="h4" /></ResumeCard>
         </div>
       </ResumeSection>
       <ResumeSection id="about-recognition" icon={Award} title="자격증 및 수상"
-        description="취득한 자격과 수상 내역을 통해 학습 성과와 역량을 소개합니다.">
+        description="취득한 자격증과 수상 내역입니다.">
         <div className="about-card-pair">
           <ResumeCard icon={ScrollText} title="자격증"><RecognitionList entries={certifications} /></ResumeCard>
           <ResumeCard icon={Trophy} title="수상"><RecognitionList entries={awards} /></ResumeCard>

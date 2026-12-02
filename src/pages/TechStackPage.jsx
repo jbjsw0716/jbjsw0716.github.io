@@ -11,7 +11,7 @@ function TechHero() {
         <p className="page-hero-kicker tech-kicker" lang="en">TECH STACK</p>
         <h1 id="tech-title" className="page-hero-title">보유 기술</h1>
         <p className="page-hero-description tech-intro">
-          Java 기반의 백엔드 개발부터 프론트엔드, 인프라, 협업 도구까지 프로젝트 개발과 운영에 활용한 주요 기술을 소개합니다.
+          Java 백엔드부터 프론트엔드, 인프라, 협업 도구까지 개발과 운영에 사용한 기술을 정리했습니다.
         </p>
       </div>
     </section>

@@ -81,7 +81,7 @@ export function ProjectsPage() {
   return (
     <div className="catalog-page projects-page">
       <CatalogHero title="프로젝트" kicker="PROJECT CASES" kickerLang="en" image={heroImage} keywords={keywords}
-        description="실제 문제를 해결하며 기획, 설계, 개발, 배포까지 경험한 주요 프로젝트들을 소개합니다." />
+        description="프로젝트마다 맡은 일과 구현 과정에서 내린 판단을 정리했습니다. 코드와 시연 자료도 함께 볼 수 있습니다." />
       <ul className="wrap catalog-project-list" role="list" aria-label="대표 프로젝트">
         {projects.map((project) => <li key={project.id}><ProjectCard project={project} /></li>)}
       </ul>

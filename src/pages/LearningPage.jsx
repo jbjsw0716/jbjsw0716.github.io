@@ -10,9 +10,9 @@ const keywords = [[BookOpen, '실습'], [CodeXml, '프로젝트 기반 학습'],
 const categories = [
   { id: 'database', title: '데이터베이스', description: 'SQL · 데이터 모델링', icon: Database, includes: (entry) => entry.stack.some((item) => /Oracle|MySQL/.test(item)) },
   { id: 'backend', title: '백엔드', description: 'Spring · Servlet · MyBatis', icon: CodeXml, includes: (entry) => entry.stack.some((item) => /Spring Framework|^Servlet$/.test(item)) },
-  { id: 'team', title: '프로젝트', description: '교육 과정 팀 설계 · 구현', icon: Layers3, includes: (entry) => entry.type.startsWith('팀 프로젝트') },
+  { id: 'team', title: '프로젝트', description: '교육 과정의 팀 프로젝트', icon: Layers3, includes: (entry) => entry.type.startsWith('팀 프로젝트') },
   { id: 'problem', title: '문제 해결', description: '설계 검증 · 트러블슈팅', icon: Lightbulb, includes: (entry) => Boolean(learningCases[entry.id]?.issue) },
-  { id: 'notes', title: '학습 노트', description: '실습 상세의 핵심 정리', icon: BookOpen, includes: (entry) => Boolean(learningCases[entry.id]?.work) },
+  { id: 'notes', title: '학습 노트', description: '실습별 구현 기록', icon: BookOpen, includes: (entry) => Boolean(learningCases[entry.id]?.work) },
 ].map((category) => ({ ...category, entries: learningEntries.filter(category.includes) }))
 const teamCategory = categories.find(({ id }) => id === 'team')
 const notes = categories.find(({ id }) => id === 'notes').entries
@@ -149,7 +149,7 @@ function LearningNotes({ all, onToggle }) {
   if (!notes.length) return null
   return (
     <section className="learning-section learning-notes" id={notesId}>
-      <SectionHeading icon={BookOpen} title="학습 노트" description="실습 상세에 정리한 구현 내용을 모았습니다." focusable>
+      <SectionHeading icon={BookOpen} title="학습 노트" description="실습에서 직접 구현한 내용을 모았습니다." focusable>
         {notes.length > 4 && (
           <JumpButton controls="learning-note-list" expanded={all} onClick={onToggle}>
             {all ? '최근 노트만 보기' : '전체 노트 보기'}
@@ -192,7 +192,7 @@ function LearningGrowth() {
 
   return (
     <section className="learning-section learning-growth">
-      <SectionHeading icon={TrendingUp} title="성장 포인트" description="실습에서 쌓은 경험과 회고에 남긴 학습 방향입니다." />
+      <SectionHeading icon={TrendingUp} title="성장 포인트" description="실습에서 배운 점과 다음에 확인할 내용을 정리했습니다." />
       <dl className="learning-metrics">
         {metrics.map(([Glyph, label, count]) => (
           <div className="catalog-panel" key={label}>
@@ -238,7 +238,7 @@ export function LearningPage() {
   return (
     <div className="catalog-page learning-page">
       <CatalogHero title="학습" kicker="LEARNING ARCHIVE" kickerLang="en" image={heroImage} keywords={keywords}
-        description="실습과 프로젝트를 통해 개념을 배우고, 기록으로 정리하며 꾸준히 성장하는 개발 학습 아카이브입니다." />
+        description="실습과 팀 프로젝트에서 설계하고 구현한 과정을 기록했습니다. 실습별로 사용한 기술과 확인한 결과를 볼 수 있습니다." />
       <div className="wrap learning-body">
         <RecentLearning onShowAll={showAllPracticeRecords} />
         <LearningCategories selected={category} onSelect={selectCategory} />
